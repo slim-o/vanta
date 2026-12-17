@@ -11,3 +11,5 @@ __pycache__/
 .DS_Store
 data/research.duckdb
 data/vanta.sqlite
+ReportHistory*
+configs/accounts/*.env

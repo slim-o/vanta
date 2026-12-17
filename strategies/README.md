@@ -30,6 +30,12 @@ Prepares a buy-stop and sell-stop far away from price. Default is **dry-run**.
 - Dry run: `py strategies/order_lifecycle_test.py --symbol EURUSD`
 - Armed: `py strategies/order_lifecycle_test.py --symbol EURUSD --arm`
 
+### 4) Execution quality probe (slippage/spread)
+Places a straddle and logs spread + (best-effort) fill slippage to a JSONL file.
+
+- Dry run (logs plan only): `py strategies/execution_quality_probe.py --symbols EURUSD`
+- Armed (places orders): `py strategies/execution_quality_probe.py --symbols EURUSD --arm --close-after-seconds 15`
+
 ## Strategy C (News-volatility straddle)
 
 File: `strategies/strategy_c_news_volatility.py`
@@ -75,6 +81,7 @@ A quick Tkinter GUI that runs Strategy C and shows live logs.
 - `py strategies/gui_strategy_c.py`
 - Select pairs in the listbox (multi-select) and/or add custom symbols.
 - Optional: set a currencies override if you want to trade only specific event currencies.
+- Choose an account profile via the Env dropdown (supports .env, .env.*, and configs/accounts/*.env).
 
 
 ### Important limitations (current version)
@@ -89,5 +96,6 @@ Run a safe test that places a straddle soon and then cancels it.
   - py strategies/strategy_c_news_volatility.py --symbols EURUSD --risk-pct 0.25 --sl-pips 20 --risk-base balance --test-entry --dry-run
 - Armed (places pending orders, waits ~15s, then cancels):
   - py strategies/strategy_c_news_volatility.py --symbols EURUSD --risk-pct 0.25 --sl-pips 20 --risk-base balance --test-entry --test-hold-seconds 15
+
 
 

@@ -1,0 +1,7 @@
+﻿*** Begin Patch
+*** Update File: strategies/gui_strategy_c.py
+@@
+-STRATEGY_PATH = os.path.join(REPO_ROOT, "strategies", "strategy_c_news_volatility.py")
++STRATEGY_PATH = os.path.join(REPO_ROOT, "strategies", "strategy_c_news_volatility.py")
++EXEC_QUALITY_PROBE_PATH = os.path.join(REPO_ROOT, "strategies", "execution_quality_probe.py")
+*** End Patch
